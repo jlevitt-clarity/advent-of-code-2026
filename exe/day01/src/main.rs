@@ -1,4 +1,5 @@
 use std::{
+    cmp::Reverse,
     collections::HashMap,
     fs::File,
     io::{self, BufRead},
@@ -13,5 +14,11 @@ fn main() {
         let entry = map.entry(num).or_insert(0);
         *entry += 1;
     }
-    
+
+    let mut vec: Vec<_> = map.iter().collect();
+    // vec.sort_by_key(|x| Reverse(x.1)); //part 1
+    vec.sort_by_key(|x| x.1); //part 2
+
+    let answer = vec[0].0 * vec[1].0 * vec[2].0;
+    println!("{}", answer);
 }
