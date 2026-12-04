@@ -9,7 +9,7 @@ fn main() -> Result<(), Error> {
     let file = File::open("input.txt").unwrap();
     let reader = io::BufReader::new(file);
     let mut current_index: u32 = 0;
-    let mut count: u32 = 0;
+    let mut counts = [0; 6];
     for line in reader.lines() {
         for char in line?.chars() {
             let num = match char {
@@ -22,17 +22,15 @@ fn main() -> Result<(), Error> {
                 _ => 0,
             };
 
-            if num == current_index {
-                count += 6;
-            } else if num > current_index {
-                count += num - current_index;
-            } else {
-                count += 6 - (current_index - num);
-            }
-            println!("{}", count);
-            current_index = num;
+            counts[num] += 1;
         }
     }
-    println!("{}", count);
+    println!("{:?}", counts);
+    let mut total = 0;
+    for count in counts{
+        total += 6 * count;
+    }
+    println!("{}", total);
+    // subtract 5, add back 1 for every empty column, subtract one for every previous column that is empty
     Ok(())
 }
