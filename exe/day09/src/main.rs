@@ -76,13 +76,13 @@ fn main() {
             continue;
         }
         println!("{}", grid_item);
-        let top = if row > 1 {
+        let top = if row >= 1 {
             grid.get(row - 1, col)
         } else {
             None
         };
         let bottom = grid.get(row + 1, col);
-        let left = if col > 1 {
+        let left = if col >= 1 {
             grid.get(row, col - 1)
         } else {
             None
@@ -105,14 +105,23 @@ fn main() {
                 Some(GridItem::TopLeft)
             }
             (top, _, _, right)
-                if matches!(top, None | Some(GridItem::Obstruction))
-                    && matches!(right, None | Some(GridItem::Obstruction)) =>
+                if matches!(
+                    top,
+                    None | Some(GridItem::Obstruction)
+                        | Some(GridItem::BottomRight)
+                        | Some(GridItem::BottomLeft)
+                ) && matches!(right, None | Some(GridItem::Obstruction)) =>
             {
                 Some(GridItem::TopRight)
             }
             (_, bottom, left, _)
                 if matches!(bottom, None | Some(GridItem::Obstruction))
-                    && matches!(left, None | Some(GridItem::Obstruction)) =>
+                    && matches!(
+                        left,
+                        None | Some(GridItem::Obstruction)
+                            | Some(GridItem::TopRight)
+                            | Some(GridItem::BottomRight)
+                    ) =>
             {
                 Some(GridItem::BottomLeft)
             }
